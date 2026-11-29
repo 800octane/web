@@ -1,135 +1,86 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>800 Octane — Band Photos</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>800 Octane — Photos</title>
   <style>
-    :root {
-      --bg: #0e0e10;
-      --surface: #18181c;
-      --surface-hover: #222228;
-      --border: #2c2c34;
-      --text: #f3f3f5;
-      --muted: #a0a0ab;
-      --accent: #e63946;
-      --accent-hover: #ff4d5a;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-    header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 1.25rem 1.5rem;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-    .header-inner {
-      max-width: 1280px;
+      font-family: Arial, Helvetica, sans-serif;
+      max-width: 960px;
       margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
+      padding: 40px 20px 80px;
+      background: #0a0a0a;
+      color: #e6e6e6;
     }
-    .brand {
-      font-size: 1.4rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--text);
-      text-decoration: none;
-    }
-    .brand span { color: var(--accent); }
-    nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-      padding: 0.35rem 0.6rem;
-      border-radius: 6px;
-      transition: color 0.15s, background 0.15s;
-    }
-    nav a:hover { color: var(--text); background: var(--surface-hover); }
-    nav a.active { color: #fff; background: var(--accent); }
-
-    main {
-      max-width: 1280px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 2rem 1.5rem 3rem;
-      flex: 1;
-    }
-    .page-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 1rem;
-      margin-bottom: 1.75rem;
-      padding-bottom: 1rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .page-header h1 {
+    h1 {
       font-size: 2rem;
-      font-weight: 800;
-      letter-spacing: 0.02em;
+      color: #f5f5f5;
+      border-bottom: 3px solid #444;
+      padding-bottom: 12px;
+      margin-top: 0;
     }
-    .page-header p { color: var(--muted); font-size: 0.95rem; margin-top: 0.25rem; }
-    .controls {
+    .header-row {
       display: flex;
-      align-items: center;
-      gap: 0.75rem;
       flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+    .subtitle {
+      color: #999;
+      margin: 0;
+    }
+    .back {
+      display: inline-block;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      color: #aaa;
+      text-decoration: none;
+    }
+    .back:hover {
+      color: #fff;
+      text-decoration: underline;
     }
     .search-input {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 0.5rem 0.85rem;
-      border-radius: 6px;
+      background: #141414;
+      border: 1px solid #2a2a2a;
+      color: #e6e6e6;
+      padding: 8px 12px;
+      font-family: Arial, Helvetica, sans-serif;
       font-size: 0.9rem;
-      min-width: 210px;
+      min-width: 220px;
     }
-    .search-input:focus { outline: none; border-color: var(--accent); }
-
+    .search-input:focus {
+      outline: none;
+      border-color: #8fc7ff;
+    }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 1.15rem;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 16px;
     }
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
+      background: #141414;
+      border: 1px solid #2a2a2a;
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease;
       display: flex;
       flex-direction: column;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
     .card:hover {
-      transform: translateY(-3px);
-      border-color: var(--accent);
+      background: #1a1a1a;
+      border-color: #8fc7ff;
     }
     .thumb-wrap {
       aspect-ratio: 4 / 3;
-      background: #121215;
+      background: #0f0f0f;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
     }
     .thumb-wrap img {
       width: 100%;
@@ -138,146 +89,119 @@
       display: block;
     }
     .card-caption {
-      padding: 0.65rem 0.8rem;
+      padding: 8px 10px;
       font-size: 0.85rem;
-      color: var(--muted);
+      color: #999;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid #2a2a2a;
     }
-    .card-date { color: var(--text); font-weight: 600; }
-
+    .card-date {
+      color: #8fc7ff;
+      font-weight: bold;
+    }
     .pagination {
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 0.5rem;
-      margin-top: 2.25rem;
+      gap: 8px;
+      margin-top: 36px;
       flex-wrap: wrap;
     }
     .page-btn {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 0.5rem 0.9rem;
-      border-radius: 6px;
+      background: #1a1a1a;
+      color: #f5f5f5;
+      border: 1px solid #2a2a2a;
+      padding: 8px 14px;
       cursor: pointer;
+      font-family: Arial, Helvetica, sans-serif;
       font-size: 0.9rem;
-      font-weight: 600;
-      transition: background 0.15s, border-color 0.15s;
     }
     .page-btn:hover:not(:disabled) {
-      background: var(--surface-hover);
-      border-color: var(--accent);
+      border-color: #8fc7ff;
+      color: #8fc7ff;
     }
     .page-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
+      background: #2a2a2a;
+      border-color: #8fc7ff;
+      color: #8fc7ff;
+      font-weight: bold;
     }
     .page-btn:disabled {
       opacity: 0.4;
       cursor: not-allowed;
     }
-    .page-info {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin: 0 0.5rem;
-    }
-
     /* Lightbox */
     .lightbox {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.92);
+      background: rgba(10, 10, 10, 0.94);
       z-index: 100;
       align-items: center;
       justify-content: center;
-      padding: 1.5rem;
+      padding: 20px;
       flex-direction: column;
     }
     .lightbox.open { display: flex; }
     .lightbox img {
       max-width: 92vw;
       max-height: 80vh;
-      border-radius: 6px;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+      border: 1px solid #2a2a2a;
       object-fit: contain;
     }
     .lightbox-bar {
-      margin-top: 1rem;
+      margin-top: 14px;
       display: flex;
       align-items: center;
-      gap: 1rem;
-      color: var(--text);
-      font-size: 0.95rem;
+      gap: 14px;
+      color: #cfcfcf;
+      font-size: 0.9rem;
     }
     .lb-btn {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 0.45rem 0.9rem;
-      border-radius: 6px;
+      background: #1a1a1a;
+      color: #f5f5f5;
+      border: 1px solid #2a2a2a;
+      padding: 6px 14px;
       cursor: pointer;
-      font-weight: 600;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.9rem;
     }
-    .lb-btn:hover { border-color: var(--accent); }
+    .lb-btn:hover {
+      border-color: #8fc7ff;
+      color: #8fc7ff;
+    }
     .lb-close {
       position: fixed;
-      top: 1.25rem;
-      right: 1.5rem;
-      font-size: 1.6rem;
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
+      top: 20px;
+      right: 24px;
+      font-size: 1.5rem;
+      background: #1a1a1a;
+      color: #f5f5f5;
+      border: 1px solid #2a2a2a;
+      width: 38px;
+      height: 38px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .lb-close:hover { border-color: var(--accent); }
-
-    footer {
-      text-align: center;
-      padding: 1.5rem;
-      color: var(--muted);
-      font-size: 0.85rem;
-      border-top: 1px solid var(--border);
+    .lb-close:hover {
+      border-color: #8fc7ff;
+      color: #8fc7ff;
     }
   </style>
 </head>
-<body>
-  <header>
-    <div class="header-inner">
-      <a href="index.html" class="brand">800 <span>Octane</span></a>
-      <nav>
-        <a href="index.html">Home</a>
-        <a href="shows.html">Shows</a>
-        <a href="photos.html" class="active">Photos</a>
-        <a href="flyers.html" class="">Flyers</a>
-      </nav>
-    </div>
-  </header>
+<body id="top">
+  <a class="back" href="https://www.800octane.com">&larr; Back to 800octane.com</a>
+  <h1>Photos</h1>
+  <div class="header-row">
+    <div class="subtitle" id="statusText">98 photos</div>
+    <input type="text" id="filterInput" class="search-input" placeholder="Filter by year or date (e.g. 2008)..." />
+  </div>
 
-  <main>
-    <div class="page-header">
-      <div>
-        <h1>Band Photos</h1>
-        <p id="statusText">Live shots & band photos</p>
-      </div>
-      <div class="controls">
-        <input type="text" id="filterInput" class="search-input" placeholder="Filter by year or date (e.g. 2008)..." />
-      </div>
-    </div>
-
-    <div id="galleryGrid" class="grid"></div>
-    <div id="pagination" class="pagination"></div>
-  </main>
+  <div id="galleryGrid" class="grid"></div>
+  <div id="pagination" class="pagination"></div>
 
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
     <button class="lb-close" id="lbClose" aria-label="Close">&times;</button>
@@ -289,12 +213,7 @@
     </div>
   </div>
 
-  <footer>
-    &copy; 800 Octane &middot; Portland, OR
-  </footer>
-
   <script>
-    // Sorted descending by filename (YYYY-MM-DD)
     const ALL_FILES = ["2025-06-13o.jpg", "2025-06-13n.jpg", "2025-06-13m.jpg", "2025-06-13l.jpg", "2025-06-13k.jpg", "2025-06-13j.jpg", "2025-06-13i.jpg", "2025-06-13h.jpg", "2025-06-13g.jpg", "2025-06-13f.jpg", "2025-06-13e.jpg", "2025-06-13d.jpg", "2025-06-13c.jpg", "2025-06-13b.jpg", "2025-06-13a.jpg", "2024-11-01c.png", "2024-11-01b.png", "2024-11-01a.png", "2019-07-19a.jpg", "2019-07-03b.jpg", "2019-07-03a.jpg", "2017-06-04-p07.jpg", "2017-06-04-p06.jpg", "2017-06-04-p05.jpg", "2017-06-04-p04.jpg", "2017-06-04-p03.jpg", "2017-06-04-p02.jpg", "2017-06-04-p01.jpg", "2015-10-09-p02.JPG", "2015-10-09-p01.JPG", "2015-09-15m.jpg", "2015-09-15l.jpg", "2015-09-15k.jpg", "2015-09-15j.jpg", "2015-09-15i.jpg", "2015-09-15h.jpg", "2015-09-15f.jpg", "2015-09-15e.jpg", "2015-09-15c.jpg", "2015-09-15b.jpg", "2012-11-17-p03.jpg", "2012-11-17-p02.jpg", "2012-11-17-p01.jpg", "2012-02-25-p02.jpg", "2012-02-25-p01.jpg", "2010-04-25-p10.JPG", "2010-04-25-p09.JPG", "2010-04-25-p08.JPG", "2010-04-25-p07.JPG", "2010-04-25-p06.JPG", "2010-04-25-p05.JPG", "2010-04-25-p04.JPG", "2010-04-25-p03.JPG", "2010-04-25-p02.JPG", "2010-04-25-p01.JPG", "2008-11-07-p11.jpg", "2008-11-07-p10.jpg", "2008-11-07-p09.jpg", "2008-11-07-p08.jpg", "2008-11-07-p07.jpg", "2008-11-07-p06.jpg", "2008-11-07-p05.jpg", "2008-11-07-p04.jpg", "2008-11-07-p03.jpg", "2008-11-07-p02.jpg", "2008-11-07-p01.jpg", "2008-08-31-p03.jpg", "2008-08-31-p02.jpg", "2008-08-31-p01.jpg", "2008-05-14-p05.jpg", "2008-05-14-p03.jpg", "2008-05-07-p04.jpg", "2005-12-15-p01.jpg", "2004-10-30-p09.jpg", "2004-10-16-p05.jpg", "2004-10-01-p08.jpg", "2004-10-01-p07.jpg", "2004-09-28-p08.jpg", "2004-09-27-p05.jpg", "2004-09-25-p07.jpg", "2004-07-22-p04.jpg", "2004-04-22-p09.jpg", "2004-04-22-p08.jpg", "2004-04-22-p07.jpg", "2004-04-14-p01.jpg", "2004-01-01-p01.jpg", "2003-12-04-p13.jpg", "2003-01-24-p06.jpg", "2001-07-07-p04.jpg", "2001-04-20-p01.jpg", "2000-10-16-p10.jpg", "2000-07-12-p02.jpg", "2000-07-12-p01.jpg", "2000-06-02-p07.jpg", "2000-01-01-p01.jpg", "1998-01-01-p02.jpg", "1995-01-01-p04.jpg", "1995-01-01-p02.jpg"].sort((a, b) =>
       b.localeCompare(a, undefined, { numeric: true, sensitivity: 'base' })
     );
@@ -315,17 +234,10 @@
     const lbImg = document.getElementById("lbImg");
     const lbCaption = document.getElementById("lbCaption");
 
-    function formatLabel(filename) {
+    function extractDate(filename) {
       const base = filename.replace(/\.[^.]+$/, "");
-      const match = base.match(/^(\d{4}-\d{2}-\d{2})(.*)$/);
-      if (match) {
-        const extra = match[2].replace(/^[-_]/, "");
-        return {
-          date: match[1],
-          tag: extra ? extra : ""
-        };
-      }
-      return { date: base, tag: "" };
+      const match = base.match(/^(\d{4}-\d{2}-\d{2})/);
+      return match ? match[1] : base;
     }
 
     function render() {
@@ -339,21 +251,20 @@
 
       statusEl.textContent = total === 0
         ? "No matching images found."
-        : `Showing ${start + 1}–${end} of ${total} images (sorted newest first)`;
+        : `${total} images · showing ${start + 1}–${end} (sorted newest first)`;
 
       gridEl.innerHTML = "";
       pageItems.forEach((filename, idx) => {
         const globalIndex = start + idx;
-        const info = formatLabel(filename);
+        const dateLabel = extractDate(filename);
         const card = document.createElement("div");
         card.className = "card";
         card.innerHTML = `
           <div class="thumb-wrap">
-            <img src="${FOLDER}/${encodeURIComponent(filename)}" alt="${filename}" loading="lazy" />
+            <img src="${FOLDER}/${encodeURIComponent(filename)}" alt="${dateLabel}" loading="lazy" />
           </div>
           <div class="card-caption">
-            <span class="card-date">${info.date}</span>
-            <span>${info.tag || filename}</span>
+            <span class="card-date">${dateLabel}</span>
           </div>
         `;
         card.addEventListener("click", () => openLightbox(globalIndex));
@@ -399,9 +310,10 @@
     function updateLightbox() {
       const filename = filteredFiles[currentLightboxIndex];
       if (!filename) return;
+      const dateLabel = extractDate(filename);
       lbImg.src = `${FOLDER}/${encodeURIComponent(filename)}`;
-      lbImg.alt = filename;
-      lbCaption.textContent = `${filename} (${currentLightboxIndex + 1} of ${filteredFiles.length})`;
+      lbImg.alt = dateLabel;
+      lbCaption.textContent = `${dateLabel} (${currentLightboxIndex + 1} of ${filteredFiles.length})`;
     }
 
     function closeLightbox() {
@@ -431,7 +343,7 @@
     filterInput.addEventListener("input", (e) => {
       const q = e.target.value.trim().toLowerCase();
       filteredFiles = q
-        ? ALL_FILES.filter(f => f.toLowerCase().includes(q))
+        ? ALL_FILES.filter(f => extractDate(f).toLowerCase().includes(q))
         : [...ALL_FILES];
       currentPage = 1;
       render();
