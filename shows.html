@@ -5520,5 +5520,34 @@
       <p>(Added Mar. 2002) - Technically I guess this was our first live performance. We played 3 (or was it 4?) songs live on the air in the middle of the day during summer school. A prime audience to say the least. Bryan was out of town so we actually borrowed a drummer for the show who&#x27;s name we can&#x27;t recall. It was a pretty funny scene because we had to setup in the hallway and play. Somewhere a tape exists.</p>
       <a class="top-link" href="#top">&uarr; Back to show list</a>
     </article>
+<script>
+  (function () {
+    const input = document.getElementById("showFilterInput");
+    const status = document.getElementById("showsStatus");
+    const rows = Array.from(document.querySelectorAll("table tbody tr"));
+    const totalShows = rows.length;
+
+    if (!input || totalShows === 0) return;
+
+    input.addEventListener("input", function () {
+      const q = input.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      rows.forEach(function (row) {
+        const match = !q || row.textContent.toLowerCase().includes(q);
+        row.style.display = match ? "" : "none";
+        if (match) visibleCount++;
+      });
+
+      if (!q) {
+        status.innerHTML = `${totalShows} shows &middot; dates link to journal entries where available`;
+      } else if (visibleCount === 0) {
+        status.textContent = "No matching shows found.";
+      } else {
+        status.innerHTML = `${visibleCount} of ${totalShows} shows &middot; dates link to journal entries where available`;
+      }
+    });
+  })();
+</script>
 </body>
 </html>
