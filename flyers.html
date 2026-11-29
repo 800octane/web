@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>800 Octane — Show Flyers</title>
+  <style>
+    :root {
+      --bg: #0e0e10;
+      --surface: #18181c;
+      --surface-hover: #222228;
+      --border: #2c2c34;
+      --text: #f3f3f5;
+      --muted: #a0a0ab;
+      --accent: #e63946;
+      --accent-hover: #ff4d5a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand span { color: var(--accent); }
+    nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.35rem 0.6rem;
+      border-radius: 6px;
+      transition: color 0.15s, background 0.15s;
+    }
+    nav a:hover { color: var(--text); background: var(--surface-hover); }
+    nav a.active { color: #fff; background: var(--accent); }
+
+    main {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 3rem;
+      flex: 1;
+    }
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .page-header h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .page-header p { color: var(--muted); font-size: 0.95rem; margin-top: 0.25rem; }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .search-input {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      min-width: 210px;
+    }
+    .search-input:focus { outline: none; border-color: var(--accent); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.15rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+    .thumb-wrap {
+      aspect-ratio: 4 / 3;
+      background: #121215;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .card-caption {
+      padding: 0.65rem 0.8rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+    }
+    .card-date { color: var(--text); font-weight: 600; }
+
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 2.25rem;
+      flex-wrap: wrap;
+    }
+    .page-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.9rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .page-btn:hover:not(:disabled) {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+    }
+    .page-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .page-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .page-info {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 0 0.5rem;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      flex-direction: column;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 80vh;
+      border-radius: 6px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+      object-fit: contain;
+    }
+    .lightbox-bar {
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .lb-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .lb-btn:hover { border-color: var(--accent); }
+    .lb-close {
+      position: fixed;
+      top: 1.25rem;
+      right: 1.5rem;
+      font-size: 1.6rem;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lb-close:hover { border-color: var(--accent); }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="brand">800 <span>Octane</span></a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="shows.html">Shows</a>
+        <a href="photos.html" class="">Photos</a>
+        <a href="flyers.html" class="active">Flyers</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <div>
+        <h1>Show Flyers</h1>
+        <p id="statusText">Archive of 800 Octane show flyers</p>
+      </div>
+      <div class="controls">
+        <input type="text" id="filterInput" class="search-input" placeholder="Filter by year or date (e.g. 2008)..." />
+      </div>
+    </div>
+
+    <div id="galleryGrid" class="grid"></div>
+    <div id="pagination" class="pagination"></div>
+  </main>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <button class="lb-close" id="lbClose" aria-label="Close">&times;</button>
+    <img id="lbImg" src="" alt="" />
+    <div class="lightbox-bar">
+      <button class="lb-btn" id="lbPrev">&larr; Prev</button>
+      <span id="lbCaption"></span>
+      <button class="lb-btn" id="lbNext">Next &rarr;</button>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 800 Octane &middot; Portland, OR
+  </footer>
+
+  <script>
+    // Sorted descending by filename (YYYY-MM-DD)
+    const ALL_FILES = ["2025-06-13.png", "2024-11-01.jpg", "2013-10-11.jpg", "2010-04-16.jpg", "2009-10-23.jpg", "2007-09-08.jpg", "2007-07-13.jpg", "2007-02-01.jpg", "2005-03-12.jpg", "2004-10-30.jpg", "2004-09-17alt.jpg", "2004-06-11.jpg", "2004-04-14alt.jpg", "2004-02-21alt2.jpg", "2004-02-21.jpg", "2003-12-04alt.jpg", "2003-11-21alt2.jpg", "2003-11-21alt1.jpg", "2003-10-31alt1.jpg", "2003-08-21alt.jpg", "2003-07-04alt.jpg", "2003-06-14.jpg", "2002-12-14alt1.jpg", "2002-11-17.jpg", "2002-11-02.jpg", "2002-09-21.jpg", "2002-09-05.jpg", "2002-07-30.jpg", "2002-06-07.jpg", "2002-05-02.jpg", "2001-12-10.jpg", "2001-10-20.jpg", "2001-06-08.jpg", "2001-02-18.jpg", "2001-02-17.jpg", "2000-12-08.jpg", "2000-09-02.jpg", "2000-04-29.jpg", "2000-02-18.jpg", "2000-02-14.jpg", "1999-11-29.jpg", "1999-10-17.jpg", "1999-04-16.jpg", "1999-04-10.jpg", "1999-03-26.jpg", "1999-02-26.jpg", "1999-01-23.jpg", "1998-10-01.jpg", "1998-08-28.jpg", "1998-07-24.jpg", "1997-07-16.jpg", "1997-06-15.jpg", "1996-08-29.jpg", "1996-08-16.jpg", "1996-06-07.jpg", "1996-02-17.jpg", "1994-08-25.jpg", "1994-06-23.jpg"].sort((a, b) =>
+      b.localeCompare(a, undefined, { numeric: true, sensitivity: 'base' })
+    );
+
+    const FOLDER = "flyers";
+    const PER_PAGE = 50;
+
+    let filteredFiles = [...ALL_FILES];
+    let currentPage = 1;
+    let currentLightboxIndex = 0;
+
+    const gridEl = document.getElementById("galleryGrid");
+    const paginationEl = document.getElementById("pagination");
+    const statusEl = document.getElementById("statusText");
+    const filterInput = document.getElementById("filterInput");
+
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbCaption = document.getElementById("lbCaption");
+
+    function formatLabel(filename) {
+      const base = filename.replace(/\.[^.]+$/, "");
+      const match = base.match(/^(\d{4}-\d{2}-\d{2})(.*)$/);
+      if (match) {
+        const extra = match[2].replace(/^[-_]/, "");
+        return {
+          date: match[1],
+          tag: extra ? extra : ""
+        };
+      }
+      return { date: base, tag: "" };
+    }
+
+    function render() {
+      const total = filteredFiles.length;
+      const totalPages = Math.max(1, Math.ceil(total / PER_PAGE));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const start = (currentPage - 1) * PER_PAGE;
+      const end = Math.min(start + PER_PAGE, total);
+      const pageItems = filteredFiles.slice(start, end);
+
+      statusEl.textContent = total === 0
+        ? "No matching images found."
+        : `Showing ${start + 1}–${end} of ${total} images (sorted newest first)`;
+
+      gridEl.innerHTML = "";
+      pageItems.forEach((filename, idx) => {
+        const globalIndex = start + idx;
+        const info = formatLabel(filename);
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="thumb-wrap">
+            <img src="${FOLDER}/${encodeURIComponent(filename)}" alt="${filename}" loading="lazy" />
+          </div>
+          <div class="card-caption">
+            <span class="card-date">${info.date}</span>
+            <span>${info.tag || filename}</span>
+          </div>
+        `;
+        card.addEventListener("click", () => openLightbox(globalIndex));
+        gridEl.appendChild(card);
+      });
+
+      renderPagination(totalPages);
+    }
+
+    function renderPagination(totalPages) {
+      paginationEl.innerHTML = "";
+      if (totalPages <= 1) return;
+
+      const prevBtn = document.createElement("button");
+      prevBtn.className = "page-btn";
+      prevBtn.textContent = "Previous";
+      prevBtn.disabled = currentPage === 1;
+      prevBtn.onclick = () => { currentPage--; render(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+      paginationEl.appendChild(prevBtn);
+
+      for (let p = 1; p <= totalPages; p++) {
+        const btn = document.createElement("button");
+        btn.className = "page-btn" + (p === currentPage ? " active" : "");
+        btn.textContent = p;
+        btn.onclick = () => { currentPage = p; render(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+        paginationEl.appendChild(btn);
+      }
+
+      const nextBtn = document.createElement("button");
+      nextBtn.className = "page-btn";
+      nextBtn.textContent = "Next";
+      nextBtn.disabled = currentPage === totalPages;
+      nextBtn.onclick = () => { currentPage++; render(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+      paginationEl.appendChild(nextBtn);
+    }
+
+    function openLightbox(index) {
+      currentLightboxIndex = index;
+      updateLightbox();
+      lightbox.classList.add("open");
+    }
+
+    function updateLightbox() {
+      const filename = filteredFiles[currentLightboxIndex];
+      if (!filename) return;
+      lbImg.src = `${FOLDER}/${encodeURIComponent(filename)}`;
+      lbImg.alt = filename;
+      lbCaption.textContent = `${filename} (${currentLightboxIndex + 1} of ${filteredFiles.length})`;
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lbImg.src = "";
+    }
+
+    document.getElementById("lbClose").onclick = closeLightbox;
+    document.getElementById("lbPrev").onclick = () => {
+      currentLightboxIndex = (currentLightboxIndex - 1 + filteredFiles.length) % filteredFiles.length;
+      updateLightbox();
+    };
+    document.getElementById("lbNext").onclick = () => {
+      currentLightboxIndex = (currentLightboxIndex + 1) % filteredFiles.length;
+      updateLightbox();
+    };
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (!lightbox.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") document.getElementById("lbPrev").click();
+      if (e.key === "ArrowRight") document.getElementById("lbNext").click();
+    });
+
+    filterInput.addEventListener("input", (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      filteredFiles = q
+        ? ALL_FILES.filter(f => f.toLowerCase().includes(q))
+        : [...ALL_FILES];
+      currentPage = 1;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
